@@ -1,0 +1,26 @@
+name: Build SimpleFPSController (iOS)
+
+on:
+  push:
+    branches: ["**"]
+  workflow_dispatch:
+
+jobs:
+  build-ios:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Build mod for iOS
+        id: build
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          target: iOS
+          path: FPSControllerGeode
+
+      - name: Upload .geode artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: simple-fps-controller-ios
+          path: ${{ steps.build.outputs.build-output }}
