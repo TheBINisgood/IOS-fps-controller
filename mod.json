@@ -1,0 +1,29 @@
+{
+  "geode": "6.0.0",
+  "gd": {
+    "ios": "2.2091"
+  },
+  "id": "kile.fps-controller-simple",
+  "name": "Simple FPS Controller",
+  "version": "1.0.1",
+  "developer": "kile",
+  "description": "A simple configurable FPS setting.",
+  "settings": {
+    "fps-limit": {
+      "type": "int",
+      "name": "FPS Limit",
+      "description": "Requested frame rate. The game and device may not sustain the selected value.",
+      "default": 60,
+      "min": 30,
+      "max": 240,
+      "control": {
+        "slider": true,
+        "slider-step": 30,
+        "input": true,
+        "arrows": true,
+        "arrow-step": 30
+      }
+    }
+  },
+  "tags": ["utility", "customization"]
+}
